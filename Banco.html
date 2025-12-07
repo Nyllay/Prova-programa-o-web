@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Banco Prova</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="cont">
+<H1>Banco do Nylley</H1>
+
+<label>Nome: </label>
+<input type="text" id="Nome">
+
+<label>Tipo de conta:</label>
+<input type="text" value ="Corrente" disabled>
+
+<Label>Depósito inicial:</Label>
+<input type="text" id="Depósitoinicial">
+
+<button onclick="criarConta()">Criar conta</button>
+
+<p id="saldo">Saldo: R$:0,00</p>
+
+<button onclick="deposita()">Depositar /7%</button>
+<button onclick="Sacar()">Sacar /10%</button>
+<button onclick="emprestimo()">Emprestimo /5x</button>
+    </div>
+
+  
+    <script>
+
+let saldo = 0;
+let contacriada = false;
+
+function criarConta() {
+    let nome = document.getElementById('Nome').value;
+    let Depósito = Number(document.getElementById('Depósitoinicial').value);
+
+    if (nome ==="" || Depósito <=0) {
+        alert ("Por favor, preencha todos os campos corretamente.");
+        return;
+    }
+
+    saldo = Depósito;
+    contacriada = true;
+    atualizarSaldo();
+    alert("Conta criada com sucesso no nome de " + nome+ " com um saldo inicial de R$:"+ saldo.toFixed(2));
+}
+ function deposita(){
+    if(!contacriada){ 
+        alert("Crie uma conta")
+        return;
+    }
+    let valor = Number(prompt("Digite o valor a ser depositado:"));
+    if(valor <=0){
+        alert("Valor inválido");
+        return;
+    }
+    let taxa =  valor * 0.70;
+    saldo += valor - taxa;
+    atualizarSaldo();
+    alert("Depósito realizado com sucesso! Taxa de R$:"+ taxa.toFixed(2));
+}
+
+function Sacar(){
+    if(!contacriada){
+        alert("Criar uma conta");
+        return;
+    }
+    let valor = Number(prompt("Digite o valor a ser sacado:"));
+    if(valor <=0 || valor > saldo){
+        alert ("Valor invalido");
+        return;
+    }
+    let taxa = valor * 0.07;
+    saldo -= valor + taxa;
+    atualizarSaldo();
+    alert("Saque realizado com sucesso! Taxa de R$:"+ taxa.toFixed(2));
+}
+function emprestimo(){
+    if(!contacriada){
+        alert("Criar uma conta");
+        return;
+    }
+    let valor = Number (prompt ("Digite o valor do empréstimo:"));
+    if(valor <=0){
+        alert("Valor inválido");
+        return;
+    }
+    let parcelas = (valor / 5).toFixed(2);
+    saldo += valor;
+    atualizarSaldo();
+    alert("Empréstimo realizado com sucesso! Você deverá pagar 5 parcelas de R$:"+ parcelas);
+}
+function atualizarSaldo(){
+    document.getElementById("saldo").innerText = "Saldo: R$:"+ saldo.toFixed(2);
+}
+
+    </script>
+</body>
+</html>

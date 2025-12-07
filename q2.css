@@ -1,0 +1,9 @@
+h1{
+   color: orangered;
+
+}
+/* Essa é a linha da ação do hover, 
+ele faz com que quando eu passe o mause na letra a letra fica verde*/
+h1:hover{
+    color:rgb(0, 255, 0);
+}
